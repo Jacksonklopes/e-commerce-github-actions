@@ -1,10 +1,10 @@
 #Goal: to deploy the index.html page to Github page (service by github that runs static website)
-name: Deploy Static Site
+name: Portfolio
 
 #when does this workflow run
 on:
-  push:
-    branches: [main]
+  # push:
+  #   branches: [main]
   #you control and deploy by button
   workflow_dispatch:  
 
