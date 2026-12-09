@@ -7,6 +7,7 @@ on:
 
 #what the workflow does
 jobs:
+  #name of your job
   greet:
   #where the job runs
     runs-on: ubuntu-latest
@@ -14,3 +15,10 @@ jobs:
     steps:
       - name: Say hello
         run: echo "Hello Dosto"
+
+  repo-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print repository name
+        run: echo "Repository name is ${{ github.event.repository.name }}"
+      
