@@ -1,0 +1,16 @@
+#start with naming hour workflow
+name: Hello
+
+#when the workflow runs
+on:
+  push:
+
+#what the workflow does
+jobs:
+  greet:
+  #where the job runs
+    runs-on: ubuntu-latest
+    #the sequence of steps the job does
+    steps:
+      - name: Say hello
+        run: echo "Hello Dosto"
