@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form & Field — Everyday Essentials</title>
+
+  <style>
+    :root {
+      --ink: #20231f;
+      --muted: #777b72;
+      --paper: #f7f5f0;
+      --white: #fffefa;
+      --line: #e7e4dc;
+      --green: #344b3c;
+      --orange: #d8794c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .announcement {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .header {
+      max-width: 1240px;
+      margin: auto;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    .brand span { color: var(--orange); }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+      font-size: 13px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: 0;
+      background: transparent;
+      padding: 7px;
+    }
+
+    .cart-count {
+      background: var(--orange);
+      color: white;
+      border-radius: 50%;
+      padding: 4px 7px;
+      font-size: 11px;
+    }
+
+    .hero {
+      max-width: 1240px;
+      margin: auto;
+      padding: 14px 28px 52px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      min-height: 490px;
+      gap: 30px;
+    }
+
+    .hero-copy {
+      background: #e9e9df;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font: 500 clamp(42px, 5.3vw, 70px)/.99 Georgia, serif;
+      margin: 20px 0;
+    }
+
+    .hero-copy p {
+      color: #666c62;
+      line-height: 1.75;
+      max-width: 340px;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .primary-btn {
+      background: var(--green);
+      color: white;
+      border: 0;
+      padding: 14px 22px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero-image {
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      object-fit: cover;
+    }
+
+    .hero-tag {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      background: white;
+      padding: 12px 16px;
+      font: 14px Georgia, serif;
+    }
+
+    .section {
+      max-width: 1240px;
+      margin: auto;
+      padding: 12px 28px 70px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font: 500 clamp(30px, 3.5vw, 43px)/1 Georgia, serif;
+      margin: 10px 0;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .search {
+      background: transparent;
+      border: 1px solid #d9d7cf;
+      padding: 11px 13px;
+      width: 190px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: #656a61;
+      border-radius: 30px;
+      padding: 9px 15px;
+      font-size: 11px;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 18px;
+    }
+
+    .product { min-width: 0; }
+
+    .product-image {
+      position: relative;
+      overflow: hidden;
+      background: #e8e5dd;
+      aspect-ratio: 4 / 4.7;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s;
+    }
+
+    .product:hover img { transform: scale(1.045); }
+
+    .product-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: white;
+      padding: 7px 9px;
+      font-size: 9px;
+    }
+
+    .add-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      border: 0;
+      background: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+
+    .add-btn:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .product-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 13px;
+    }
+
+    .product-name {
+      font: 17px Georgia, serif;
+    }
+
+    .product-category {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .price {
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px;
+      color: var(--muted);
+    }
+
+    .banner {
+      max-width: 1184px;
+      margin: 0 auto 76px;
+      background: var(--green);
+      color: white;
+      padding: 42px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .banner p {
+      color: #d5ddd4;
+      font-size: 13px;
+    }
+
+    .banner .primary-btn {
+      background: white;
+      color: var(--green);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      max-width: 1184px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      background: #24372b;
+      color: white;
+      padding: 13px 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .nav { gap: 16px; }
+    }
+
+    @media (max-width: 600px) {
+      .header { flex-wrap: wrap; padding: 18px; }
+      .nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .hero {
+        padding: 8px 18px 38px;
+        grid-template-columns: 1fr;
+      }
+      .hero-copy { padding: 38px 30px; }
+      .hero-image { min-height: 310px; }
+      .section { padding: 10px 18px 48px; }
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .search { width: 100%; }
+      .banner {
+        margin: 0 18px 48px;
+        padding: 30px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    Complimentary shipping on orders over $75
+  </div>
+
+  <header class="header">
+    <a class="brand" href="#">form<span>&</span>field.</a>
+
+    <nav class="nav">
+      <a href="#shop">Shop all</a>
+      <a href="#shop" data-jump="Home">Home</a>
+      <a href="#shop" data-jump="Accessories">Accessories</a>
+      <a href="#about">Our story</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchFocus">⌕</button>
+      <button class="icon-btn">
+        Bag <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Thoughtful things, everyday</div>
+
+        <h1>Make room<br>for the good.</h1>
+
+        <p>
+          Considered essentials for slower mornings,
+          calmer spaces, and all the little moments in between.
+        </p>
+
+        <a class="primary-btn" href="#shop">
+          Explore the collection ↗
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400&auto=format&fit=crop&q=85"
+          alt="Minimal living room"
+        >
+        <div class="hero-tag">The art of everyday living</div>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">The collection</div>
+          <h2>Find your everyday.</h2>
+          <div class="section-sub">
+            Useful objects. Beautifully made.
+          </div>
+        </div>
+
+        <input
+          class="search"
+          id="searchInput"
+          type="search"
+          placeholder="Search products..."
+        >
+      </div>
+
+      <div class="filters">
+        <button class="filter active" data-filter="All">All pieces</button>
+        <button class="filter" data-filter="Home">Home</button>
+        <button class="filter" data-filter="Accessories">Accessories</button>
+        <button class="filter" data-filter="Lifestyle">Lifestyle</button>
+      </div>
+
+      <div class="grid" id="productGrid">
+
+        <article class="product" data-category="Home" data-name="Sculpted ceramic vase">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800&auto=format&fit=crop&q=85" alt="Ceramic vase">
+            <span class="product-label">Bestseller</span>
+            <button class="add-btn" data-name="Sculpted Ceramic Vase">+</button>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Sculpted Ceramic Vase</div>
+              <div class="product-category">HOME / DECOR</div>
+            </div>
+            <div class="price">$38</div>
+          </div>
+        </article>
+
+        <article class="product" data-category="Accessories" data-name="Everyday leather tote">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&auto=format&fit=crop&q=85" alt="Leather tote bag">
+            <span class="product-label">New</span>
+            <button class="add-btn" data-name="Everyday Leather Tote">+</button>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Everyday Leather Tote</div>
+              <div class="product-category">ACCESSORIES</div>
+            </div>
+            <div class="price">$84</div>
+          </div>
+        </article>
+
+        <article class="product" data-category="Lifestyle" data-name="Soft cotton throw">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?w=800&auto=format&fit=crop&q=85" alt="Cotton throw">
+            <button class="add-btn" data-name="Soft Cotton Throw">+</button>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Soft Cotton Throw</div>
+              <div class="product-category">LIFESTYLE</div>
+            </div>
+            <div class="price">$62</div>
+          </div>
+        </article>
+
+        <article class="product" data-category="Home" data-name="Stoneware coffee set">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=800&auto=format&fit=crop&q=85" alt="Coffee set">
+            <button class="add-btn" data-name="Stoneware Coffee Set">+</button>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Stoneware Coffee Set</div>
+              <div class="product-category">HOME / KITCHEN</div>
+            </div>
+            <div class="price">$46</div>
+          </div>
+        </article>
+
+        <article class="product" data-category="Accessories" data-name="Minimal everyday watch">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=85" alt="Watch">
+            <button class="add-btn" data-name="Minimal Everyday Watch">+</button>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Minimal Everyday Watch</div>
+              <div class="product-category">ACCESSORIES</div>
+            </div>
+            <div class="price">$110</div>
+          </div>
+        </article>
+
+        <article class="product" data-category="Home" data-name="Linen cushion cover">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=85" alt="Linen cushion">
+            <button class="add-btn" data-name="Linen Cushion Cover">+</button>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Linen Cushion Cover</div>
+              <div class="product-category">HOME / TEXTILES</div>
+            </div>
+            <div class="price">$29</div>
+          </div>
+        </article>
+
+        <article class="product" data-category="Lifestyle" data-name="Daily ritual journal">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&auto=format&fit=crop&q=85" alt="Journal">
+            <span class="product-label">Staff pick</span>
+            <button class="add-btn" data-name="Daily Ritual Journal">+</button>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Daily Ritual Journal</div>
+              <div class="product-category">LIFESTYLE</div>
+            </div>
+            <div class="price">$24</div>
+          </div>
+        </article>
+
+        <article class="product" data-category="Home" data-name="Amber glass candle">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=800&auto=format&fit=crop&q=85" alt="Amber candle">
+            <button class="add-btn" data-name="Amber Glass Candle">+</button>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Amber Glass Candle</div>
+              <div class="product-category">HOME / SCENT</div>
+            </div>
+            <div class="price">$32</div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="banner" id="about">
+      <div>
+        <div class="eyebrow">Less, but better</div>
+        <h2>Good design feels like home.</h2>
+        <p>We believe everyday things should bring a little joy.</p>
+      </div>
+
+      <a class="primary-btn" href="#shop">Shop the edit ↗</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Form & Field. Demo storefront.</div>
+      <div>Thoughtfully chosen. Made for everyday.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Added to your bag</div>
+
+  <script>
+    const products = [...document.querySelectorAll('.product')];
+    const filters = [...document.querySelectorAll('.filter')];
+    const searchInput = document.getElementById('searchInput');
+    const cartCount = document.getElementById('cartCount');
+    const toast = document.getElementById('toast');
+
+    let activeFilter = 'All';
+    let cart = 0;
+    let toastTimer;
+
+    function updateProducts() {
+      const term = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      products.forEach(product => {
+        const matchesCategory =
+          activeFilter === 'All' ||
+          product.dataset.category === activeFilter;
+
+        const matchesSearch =
+          product.dataset.name.toLowerCase().includes(term);
+
+        const show = matchesCategory && matchesSearch;
+
+        product.style.display = show ? '' : 'none';
+
+        if (show) visible++;
+      });
+
+      const oldEmpty = document.querySelector('.empty');
+      if (oldEmpty) oldEmpty.remove();
+
+      if (!visible) {
+        const message = document.createElement('div');
+        message.className = 'empty';
+        message.textContent = 'No products found. Try another search.';
+        document.getElementById('productGrid').appendChild(message);
+      }
+    }
+
+    filters.forEach(button => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+
+        filters.forEach(item =>
+          item.classList.toggle('active', item === button)
+        );
+
+        updateProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', updateProducts);
+
+    document.getElementById('searchFocus').addEventListener('click', () => {
+      document.getElementById('shop').scrollIntoView({
+        behavior: 'smooth'
+      });
+
+      setTimeout(() => searchInput.focus(), 350);
+    });
+
+    document.querySelectorAll('[data-jump]').forEach(link => {
+      link.addEventListener('click', () => {
+        activeFilter = link.dataset.jump;
+
+        filters.forEach(item =>
+          item.classList.toggle(
+            'active',
+            item.dataset.filter === activeFilter
+          )
+        );
+
+        updateProducts();
+      });
+    });
+
+    document.querySelectorAll('.add-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        cart++;
+        cartCount.textContent = cart;
+
+        toast.textContent =
+          button.dataset.name + ' added to your bag';
+
+        toast.classList.add('show');
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 1900);
+      });
+    });
+  </script>
+
+</body>
+</html>
