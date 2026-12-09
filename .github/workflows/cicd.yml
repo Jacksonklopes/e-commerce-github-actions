@@ -1,0 +1,36 @@
+#dummy cicd pipeline
+
+name: CICD DEMO
+
+on:
+  push:
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: clone the clode
+        run: echo "code cloned"
+  build:
+    needs: code
+    runs-on: ubuntu-latest
+    steps:
+      - name: build the code
+        run: echo "code build"
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test the application
+        run: echo "test passed"
+  deploy:
+    needs: [code,build,test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: deply the app
+        run: echo "appication deployed"
+
+
+
+
+    
