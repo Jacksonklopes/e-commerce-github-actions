@@ -14,4 +14,5 @@ jobs:
         run: echo "My name is $username"
       - name: show secrests
         run: echo "my secrets are i love watching ${{ secrets.Marvel_movies }} "
-    
+      - name: show variables
+        run: echo "watch avengers ${{ vars.Avengers_secret }}"
