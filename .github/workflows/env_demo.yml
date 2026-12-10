@@ -12,4 +12,6 @@ jobs:
     steps:
       - name: print the environment variables
         run: echo "My name is $username"
+      - name: show secrests
+        run: echo "my secrets are i love watching ${{ secrets.Marvel_movies }} "
     
