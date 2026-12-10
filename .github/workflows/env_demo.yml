@@ -1,0 +1,15 @@
+name: Show env variables
+
+on:
+  workflow_dispatch:
+
+env:
+  environment: "Jackson"
+  
+jobs:
+  print-name:
+    runs-on: ubuntu-slim
+    steps:
+      - name: print the environment variables
+        run: echo "My name is $username"
+    
