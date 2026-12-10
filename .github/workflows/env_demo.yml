@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 env:
-  environment: "Jackson"
+  username: "Jackson"
   
 jobs:
   print-name:
